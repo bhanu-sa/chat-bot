@@ -1,0 +1,43 @@
+[
+  {"category": "General", "question": "What is Scholars Adda?", "answer": "Scholars Adda is India's reward-based learning and assessment platform. Students participate in academic exams, complete learning tasks, refer friends, track their performance, and earn real rewards through knowledge and academic excellence."},
+  {"category": "General", "question": "Who can use Scholars Adda?", "answer": "Students across India from various educational backgrounds can use Scholars Adda. Teachers can also join to create content, and partners can collaborate with us."},
+  {"category": "General", "question": "Is Scholars Adda free to use?", "answer": "Yes! The core features of Scholars Adda are free for students. Certain premium programs or specific competitive exams might have nominal fees."},
+  {"category": "General", "question": "Can I use the web version on my mobile?", "answer": "Absolutely. Our web application is fully responsive, meaning you can access your dashboard, take exams, and track rewards on both desktop and mobile browsers seamlessly."},
+
+  {"category": "Exams (NSSAP)", "question": "What types of exams are available?", "answer": "We offer a range of competitive and academic exams across different subjects and grade levels, including our flagship NSSAP exam."},
+  {"category": "Exams (NSSAP)", "question": "What is NSSAP?", "answer": "NSSAP (National Scholars Selection and Assessment Program) is our flagship national-level exam that tests students across multiple subjects."},
+  {"category": "Exams (NSSAP)", "question": "How are prize-pool exams conducted?", "answer": "Prize-pool exams are conducted online with a fixed entry fee and a shared reward pool distributed among top performers."},
+  {"category": "Exams (NSSAP)", "question": "Where can I read the exam rules?", "answer": "Exam rules are available on each exam's detail page before you register. You can also find our general exam policy in the Help section."},
+
+  {"category": "Exams (Exams page)", "question": "What types of exams are available?", "answer": "Scholars Adda offers both free and paid exams across subjects and classes, including practice exams, prize-pool exams, and national-level assessments through NSSAP."},
+  {"category": "Exams (Exams page)", "question": "What is NSSAP?", "answer": "NSSAP (National Scholars Standard Assessment Program) is a national-level assessment that lets students benchmark their knowledge, track their rank, and compete with peers across India."},
+  {"category": "Exams (Exams page)", "question": "How are prize-pool exams conducted?", "answer": "Prize-pool exams have a defined entry and reward structure shown before you join. Rankings are based on score and, where applicable, time taken — rewards are distributed as per the reward policy."},
+  {"category": "Exams (Exams page)", "question": "Where can I read the exam rules?", "answer": "Full exam rules are available on the Exams page and in our Exam Policy. Please read them before attempting any paid or prize-pool exam."},
+
+  {"category": "Rewards & Points", "question": "How do I earn Scholars Points?", "answer": "Students can earn Scholars Points by taking exams, completing daily tasks, referring friends, and participating in special programs. Teachers can earn points by maintaining daily question streaks, publishing question banks, resolving question conflicts, and referring the app."},
+  {"category": "Rewards & Points", "question": "How much is each point worth?", "answer": "The conversion rate is 30 Points = ₹6*. Only App Refer and Exam Refer points are convertible to INR, which is then added to your wallet."},
+  {"category": "Rewards & Points", "question": "Which points can I convert to cash?", "answer": "Only App Refer and Exam Refer points are convertible. Points from learning tasks and general activity count toward your leaderboard, ranking and achievements but are not converted to cash."},
+  {"category": "Rewards & Points", "question": "Do my points expire?", "answer": "Points expire 6 months from the earning date. Make sure to track your balance and convert eligible points before they expire."},
+  {"category": "Rewards & Points", "question": "Can I reverse a points conversion?", "answer": "Once points are converted to wallet balance, the conversion cannot be reversed. Please review before confirming."},
+  {"category": "Rewards & Points", "question": "How often can I request a conversion or withdrawal?", "answer": "One conversion request is allowed every 48 hours. Converted points are non-reversible."},
+  {"category": "Rewards & Points", "question": "What happens if my withdrawal is rejected?", "answer": "If a withdrawal request is rejected, the balance will be credited instantly back to the wallet."},
+  {"category": "Rewards & Points", "question": "Do I need KYC to withdraw?", "answer": "Yes. KYC and bank verification are required to be eligible for reward withdrawals, keeping your account and payouts secure."},
+
+  {"category": "Wallet & Withdrawal", "question": "How does the wallet work?", "answer": "Your wallet stores your earned balance from points conversions and exam winnings. You can withdraw to your bank account after KYC verification."},
+  {"category": "Wallet & Withdrawal", "question": "What are the minimum and maximum withdrawal limits?", "answer": "Minimum withdrawal is ₹100 and maximum per transaction depends on your KYC level. Check the wallet section for your current limits."},
+  {"category": "Wallet & Withdrawal", "question": "How often can I convert or withdraw?", "answer": "You can convert points and request withdrawals at any time, subject to processing times and daily limits."},
+  {"category": "Wallet & Withdrawal", "question": "What happens if my withdrawal is rejected?", "answer": "If a withdrawal is rejected, the amount is credited back to your wallet. Common reasons include incomplete KYC or incorrect bank details."},
+  {"category": "Wallet & Withdrawal", "question": "Do I need KYC to withdraw?", "answer": "Yes, KYC verification is mandatory before you can make any cash withdrawals from your wallet."},
+
+  {"category": "Referrals", "question": "How do referrals work?", "answer": "Share your unique referral code with friends. When they sign up and participate, both of you earn referral points."},
+  {"category": "Referrals", "question": "What's the difference between App Refer and Exam Refer?", "answer": "App Refer rewards you when a friend signs up on the platform. Exam Refer rewards you when a friend joins a specific exam through your link."},
+  {"category": "Referrals", "question": "Are referral points really withdrawable?", "answer": "Yes! Referral points can be converted to wallet balance and withdrawn to your bank account after completing KYC."},
+
+  {"category": "KYC & Account", "question": "Why is KYC required?", "answer": "KYC (Know Your Customer) is required by regulation to verify your identity before processing any financial transactions like withdrawals."},
+  {"category": "KYC & Account", "question": "How do I delete my account?", "answer": "You can request account deletion from your profile settings. Please note that this action is irreversible and all data will be permanently removed."},
+  {"category": "KYC & Account", "question": "How is my personal data protected?", "answer": "We follow industry-standard encryption and data protection practices. Your personal information is never shared with third parties without your consent."},
+
+  {"category": "Teachers", "question": "Can teachers join Scholars Adda?", "answer": "Yes. Teachers can contribute questions, create learning tasks and assessments, and manage content through the teacher dashboard."},
+  {"category": "Teachers", "question": "What can teachers do on the platform?", "answer": "Teachers can create questions and content, build exams and tasks, and help students stay consistent and engaged through quality assessments."},
+  {"category": "Teachers", "question": "How does conflict resolution work?", "answer": "Students can flag an answer in an NSSAP exam or task if they think it's incorrect. As a 'Validator', you'll be notified to resolve the conflict and earn points. If the student rejects your resolution, the ticket escalates to another teacher (a 'Moderator') for a final resolution."}
+]

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ chat</title>
+  <style>
+    :root {
+      --bg: #f3efe6;
+      --ink: #1c1915;
+      --muted: #5e584e;
+      --line: #ddd4c4;
+      --card: #fffdf8;
+      --accent: #0f6e56;
+      --accent-ink: #f4fff9;
+      --warn: #8a4b12;
+      --warn-bg: #fff1df;
+      --danger: #8d2f2f;
+      --danger-bg: #fdecec;
+      --shadow: 0 16px 40px rgba(48, 36, 18, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 420px at 100% -10%, #efe2c4 0%, transparent 55%),
+        var(--bg);
+      font: 16px/1.45 "Segoe UI", system-ui, sans-serif;
+    }
+    header, main { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+    header { padding: 32px 0 8px; }
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; font-family: Georgia, "Iowan Old Style", serif; font-size: 40px; font-weight: 600; }
+    .lede { max-width: 62ch; margin: 8px 0 0; color: var(--muted); }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 20px;
+      padding: 20px 0 40px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+    .chat { display: flex; flex-direction: column; min-height: 640px; }
+    .status {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .pill {
+      border-radius: 999px;
+      padding: 2px 10px;
+      background: #efe8da;
+      color: var(--ink);
+    }
+    .pill.ok { background: #e5f6ef; color: var(--accent); }
+    .pill.bad { background: var(--danger-bg); color: var(--danger); }
+    #thread {
+      list-style: none;
+      margin: 0;
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    #thread:empty::before {
+      content: "Ask something the help articles cover.";
+      color: var(--muted);
+    }
+    .bubble {
+      max-width: min(70ch, 92%);
+      padding: 12px 14px;
+      border-radius: 14px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .bubble.user { margin-left: auto; background: var(--accent); color: var(--accent-ink); }
+    .bubble.bot { background: #f7f3ea; border: 1px solid var(--line); }
+    .bubble.error { background: var(--danger-bg); color: var(--danger); }
+    .meta { margin-top: 8px; font-size: 12px; color: var(--muted); }
+    .bubble.user .meta { color: #d7efe6; }
+    form.composer {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding: 14px;
+      border-top: 1px solid var(--line);
+    }
+    textarea, input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font: inherit;
+      color: inherit;
+      background: #fff;
+    }
+    textarea { resize: vertical; min-height: 72px; }
+    textarea:focus, input:focus { outline: 2px solid #9ed8c6; border-color: var(--accent); }
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font: inherit;
+      font-weight: 650;
+      background: var(--accent);
+      color: var(--accent-ink);
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.55; cursor: wait; }
+    button.secondary { background: #efe8da; color: var(--ink); }
+    aside { display: flex; flex-direction: column; gap: 12px; }
+    aside form, details {
+      padding: 16px;
+    }
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    label { display: block; margin-bottom: 10px; font-size: 14px; color: var(--muted); }
+    label input, label textarea { margin-top: 4px; color: var(--ink); }
+    .note { margin: 0; font-size: 13px; color: var(--muted); }
+    .banner {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--warn-bg);
+      color: var(--warn);
+      font-size: 13px;
+    }
+    .banner.good { background: #e5f6ef; color: var(--accent); }
+    details summary { cursor: pointer; font-weight: 650; }
+    details form { padding: 12px 0 0; }
+    @media (max-width: 800px) {
+      h1 { font-size: 32px; }
+      main { grid-template-columns: 1fr; }
+      .chat { min-height: 70vh; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Local tester</p>
+    <h1>FAQ chat</h1>
+    <p class="lede">One question per request. The transcript on this page is only for you. The server does not receive earlier messages.</p>
+  </header>
+  <main>
+    <section class="panel chat" aria-label="Chat">
+      <div class="status">
+        <span id="health" class="pill">Checking API…</span>
+        <span id="site-label">No site selected</span>
+      </div>
+      <ol id="thread" aria-live="polite"></ol>
+      <form class="composer" id="composer">
+        <label class="sr" for="message">Question</label>
+        <textarea id="message" name="message" rows="3" placeholder="How do I reset my password?" required></textarea>
+        <button type="submit" id="send">Send</button>
+      </form>
+    </section>
+    <aside>
+      <form class="panel" id="connection">
+        <h2>Site</h2>
+        <label>Site id
+          <input id="site-id" name="site_id" autocomplete="off" placeholder="teacher-app" value="__SITE_ID__">
+        </label>
+        <label>Site API key
+          <input id="api-key" name="api_key" type="password" autocomplete="off" placeholder="Optional on this computer">
+        </label>
+        <p class="note">On this computer the key can stay empty. The server uses the site from SITES. Paste a key only if you open this page from another machine.</p>
+      </form>
+      <details class="panel">
+        <summary>Add a help article</summary>
+        <form id="add-faq">
+          <label>Category
+            <input id="faq-category" value="Account">
+          </label>
+          <label>Question
+            <textarea id="faq-question" rows="2" required>How do I reset my password?</textarea>
+          </label>
+          <label>Answer
+            <textarea id="faq-answer" rows="3" required>Open settings and choose Reset password.</textarea>
+          </label>
+          <button type="submit" class="secondary">Save article</button>
+          <p id="faq-result" class="note"></p>
+        </form>
+      </details>
+    </aside>
+  </main>
+  <style>
+    .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+  </style>
+  <script>
+    const siteId = document.querySelector("#site-id");
+    const apiKey = document.querySelector("#api-key");
+    const siteLabel = document.querySelector("#site-label");
+    const thread = document.querySelector("#thread");
+    const composer = document.querySelector("#composer");
+    const message = document.querySelector("#message");
+    const send = document.querySelector("#send");
+    const health = document.querySelector("#health");
+
+    const storedId = sessionStorage.getItem("faq-chat-site-id");
+    const storedKey = sessionStorage.getItem("faq-chat-api-key");
+    if (storedId) siteId.value = storedId;
+    if (storedKey) apiKey.value = storedKey;
+    refreshSiteLabel();
+
+    siteId.addEventListener("input", persistSite);
+    apiKey.addEventListener("input", persistSite);
+
+    function authHeaders() {
+      const headers = { "Content-Type": "application/json" };
+      const key = apiKey.value.trim();
+      if (key) headers.Authorization = "Bearer " + key;
+      return headers;
+    }
+
+    function persistSite() {
+      sessionStorage.setItem("faq-chat-site-id", siteId.value.trim());
+      sessionStorage.setItem("faq-chat-api-key", apiKey.value.trim());
+      refreshSiteLabel();
+    }
+
+    function refreshSiteLabel() {
+      const id = siteId.value.trim();
+      siteLabel.textContent = id ? "Site " + id : "No site selected";
+    }
+
+    function bubble(className, text, meta) {
+      const li = document.createElement("li");
+      li.className = "bubble " + className;
+      li.textContent = text;
+      if (meta) {
+        const p = document.createElement("p");
+        p.className = "meta";
+        p.textContent = meta;
+        li.appendChild(p);
+      }
+      thread.appendChild(li);
+      li.scrollIntoView({ block: "nearest" });
+      return li;
+    }
+
+    async function readBody(response) {
+      const text = await response.text();
+      if (!text) return {};
+      try { return JSON.parse(text); } catch { return { error: text }; }
+    }
+
+    fetch("/health").then(async (response) => {
+      health.textContent = response.ok ? "API ready" : "API unavailable";
+      health.classList.add(response.ok ? "ok" : "bad");
+    }).catch(() => {
+      health.textContent = "API unreachable";
+      health.classList.add("bad");
+    });
+
+    composer.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const id = siteId.value.trim();
+      const text = message.value.trim();
+      if (!id) {
+        bubble("error", "Add the site id before sending.");
+        return;
+      }
+      if (!text) return;
+      persistSite();
+      bubble("user", text);
+      message.value = "";
+      send.disabled = true;
+      const pending = bubble("bot", "Looking up help articles…");
+      try {
+        const response = await fetch("/v1/chat", {
+          method: "POST",
+          headers: authHeaders(),
+          body: JSON.stringify({ site_id: id, message: text })
+        });
+        const body = await readBody(response);
+        pending.remove();
+        if (!response.ok) {
+          bubble("error", body.error || "Request failed (" + response.status + ")");
+          return;
+        }
+        const ids = Array.isArray(body.faq_ids) ? body.faq_ids : [];
+        const meta = body.matched
+          ? "Matched " + ids.length + " help article" + (ids.length === 1 ? "" : "s")
+          : "Not in the help articles";
+        bubble("bot", body.answer || "", meta);
+      } catch (err) {
+        pending.remove();
+        bubble("error", "Could not reach the server.");
+      } finally {
+        send.disabled = false;
+        message.focus();
+      }
+    });
+
+    document.querySelector("#add-faq").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const result = document.querySelector("#faq-result");
+      const id = siteId.value.trim();
+      if (!id) {
+        result.className = "banner";
+        result.textContent = "Add the site id first.";
+        return;
+      }
+      result.className = "note";
+      result.textContent = "Saving…";
+      const response = await fetch("/v1/faqs", {
+        method: "POST",
+        headers: authHeaders(),
+        body: JSON.stringify({
+          site_id: id,
+          category: document.querySelector("#faq-category").value.trim(),
+          question: document.querySelector("#faq-question").value.trim(),
+          answer: document.querySelector("#faq-answer").value.trim()
+        })
+      });
+      const body = await readBody(response);
+      if (!response.ok) {
+        result.className = "banner";
+        result.textContent = body.error || "Could not save the article.";
+        return;
+      }
+      result.className = "banner good";
+      result.textContent = "Saved. Ask that question in the chat.";
+    });
+  </script>
+</body>
+</html>
