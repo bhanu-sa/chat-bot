@@ -102,3 +102,4 @@ To run Qdrant on the same server instead, add a `qdrant/qdrant` service and set 
 Changing the embedding model means deleting the collection and loading the articles again. Old vectors cannot be mixed with new ones. The server logs embed, Qdrant, and answer latency. It never logs keys or question text.
 # chat-bot
 # chat-bot
+# chat-bot
